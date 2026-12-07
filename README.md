@@ -36,4 +36,4 @@ npm and some archive tools drop or special-case dotfiles, and a root `.gitignore
 
 - No `preinstall`, `install`, `postinstall` or `prepare` script in any template `package.json`. Generated apps run `npm install` on the developer's machine.
 - No `export-ignore` attribute under `typescript/`; `git archive` would omit those files from the tarball the CLI downloads.
-- Webhook handlers verify `X-GoKwik-Signature` with `verify` from `@ratio-app/sdk/webhooks` and dispatch on the signed `eventType` body field, never on a header. The only delivered topic handled is `app/uninstalled`.
+- Webhook handlers verify `X-Ratio-Signature` with `verify` from `@ratio-app/sdk/webhooks` and dispatch on the signed `eventType` body field, never on a header. The only delivered topic handled is `app/uninstalled`.

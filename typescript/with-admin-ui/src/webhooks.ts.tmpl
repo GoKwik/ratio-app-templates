@@ -1,7 +1,7 @@
 /**
  * Webhook receiver.
  *
- * Verifies the HMAC signature (X-GoKwik-Signature) over the raw request
+ * Verifies the HMAC signature (X-Ratio-Signature) over the raw request
  * bytes, then dispatches on the signed `eventType` field of the body.
  * Never dispatch on a header: headers are not covered by the signature.
  */
@@ -21,7 +21,7 @@ webhooksRouter.post(
 
     const input: VerifyInput = {
       rawBody,
-      signature: String(req.headers['x-gokwik-signature'] ?? ''),
+      signature: String(req.headers['x-ratio-signature'] ?? ''),
       secret: process.env['RATIO_WEBHOOK_SECRET'] ?? '',
     };
 

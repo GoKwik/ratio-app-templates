@@ -5,7 +5,7 @@ export async function handleWebhook(request: Request, env: Env): Promise<Respons
   // MUST read the raw body; do not JSON-parse before verify (SDK requires raw body for HMAC).
   // The SDK accepts `string | Buffer`; the string path hashes the utf-8 payload bytes.
   const rawBody = await request.text();
-  const signature = request.headers.get('x-gokwik-signature') ?? '';
+  const signature = request.headers.get('x-ratio-signature') ?? '';
 
   try {
     verify({
